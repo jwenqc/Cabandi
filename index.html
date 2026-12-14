@@ -80,6 +80,7 @@ button.lk{border:0}
 <div id="sheet">
 <h2><span id="st">Edit person</span><button class="ib" id="x" aria-label="Close">✕</button></h2>
 <div class="ph"><div id="pv" class="av big"></div><div id="pbt"><label class="pb" for="fi">Choose photo</label><button type="button" class="pb" id="prm">Remove</button></div><input id="fi" type="file" accept="image/*" hidden></div>
+<div id="pur"><div class="row"><input id="pl" type="url" inputmode="url" autocomplete="off" placeholder="Or paste an image link"><button type="button" class="pb" id="pg" style="flex:none;margin:0">Use link</button></div><div id="pm" class="hn"></div></div>
 <label for="fn">Full name</label><input id="fn" autocomplete="off">
 <div class="row"><div><label for="fb">Born (year)</label><input id="fb" placeholder="e.g. 1962"></div><div><label for="fd">Died</label><input id="fd" placeholder="optional"></div></div>
 <label for="bm">Birthday (day and month)</label><div class="row"><select id="bm"><option value="">Month</option><option value="01">Jan</option><option value="02">Feb</option><option value="03">Mar</option><option value="04">Apr</option><option value="05">May</option><option value="06">Jun</option><option value="07">Jul</option><option value="08">Aug</option><option value="09">Sep</option><option value="10">Oct</option><option value="11">Nov</option><option value="12">Dec</option></select><input id="bdd" type="number" min="1" max="31" inputmode="numeric" placeholder="Day"></div>
@@ -95,7 +96,7 @@ button.lk{border:0}
 <script>
 const CW=160,CH=76,G=10,HG=14,VG=54,PAD=40,ROOTGAP=80;
 const $=id=>document.getElementById(id);
-const API='https://script.google.com/macros/s/AKfycbwVmkbbnSGnIiLtR0H6CDoO1Egm6hKtBGz20n2Lf9dmT5zFsFozxJE7i9d3imTB_9eZ/exec'; // <- paste your Apps Script web app URL here (it ends in /exec)
+const API='PASTE_YOUR_WEB_APP_URL_HERE'; // <- paste your Apps Script web app URL here (it ends in /exec)
 const GAS=!/^PASTE/.test(API);
 const call=b=>fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(b)}).then(r=>r.json()).then(j=>{if(!j.ok)throw new Error(j.error);return j.data});
 const gs={run:{withSuccessHandler:ok=>({withFailureHandler:bad=>{const r=b=>call(b).then(ok,bad);return{applyChanges:(ch,c)=>r({action:'apply',changes:ch,code:c}),getData:c=>r({action:'data',code:c})}}})}};
@@ -201,7 +202,7 @@ function openP(pid,isNew){sel=pid;const p=S.p[pid];$('fn').value=p.n||'';$('fb')
  if(show){$('fp').innerHTML=S.u[pu].m.slice(1).map(x=>`<option value="${x}">${esc(S.p[x].n)||'Unnamed'}</option>`).join('');$('fp').value=anc(S.u[pu],cu)}
  const cr=view||S.root;$('apr').hidden=!(cu===S.root&&S.u[cu].m[0]===pid);$('apr').textContent='Add parent';$('fh').hidden=!(pu&&cu!==cr);
  const su=sibU(pid),sp=su&&parentOf(su),isK=!!sp&&isUnder(sp,cr),sb=isK?sib(S.u[sp]):[],ix=sb.indexOf(su),nbr=d=>{const j=ix+d;return j>=0&&j<sb.length&&(S.u[sp].m.length<3||anc(S.u[sp],sb[j])===anc(S.u[sp],su))};
- $('mvl').hidden=$('mvr').hidden=!isK;if(isK){$('mvl').disabled=!nbr(-1);$('mvr').disabled=!nbr(1)}$('srt').hidden=S.u[cu].c.length<2;setPh(p.ph||'');$('fl').value=lk(p.l).join('\n');$('fo').innerHTML=lk(p.l).map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(lbl(u))} ↗</a>`).join('');$('bm').value=(p.bd||'').slice(0,2);$('bdd').value=p.bd?+p.bd.slice(3):'';$('bt').hidden=$('pbt').hidden=!canEdit;['fn','fb','fd','fg','ft','fp','fl','bm','bdd'].forEach(i=>$(i).disabled=!canEdit);if(!canEdit)$('st').textContent='Person';
+ $('mvl').hidden=$('mvr').hidden=!isK;if(isK){$('mvl').disabled=!nbr(-1);$('mvr').disabled=!nbr(1)}$('srt').hidden=S.u[cu].c.length<2;setPh(p.ph||'');$('fl').value=lk(p.l).join('\n');$('fo').innerHTML=lk(p.l).map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(lbl(u))} ↗</a>`).join('');$('bm').value=(p.bd||'').slice(0,2);$('bdd').value=p.bd?+p.bd.slice(3):'';$('bt').hidden=$('pbt').hidden=$('pur').hidden=!canEdit;$('pm').textContent='';$('pl').value='';['fn','fb','fd','fg','ft','fp','fl','bm','bdd'].forEach(i=>$(i).disabled=!canEdit);if(!canEdit)$('st').textContent='Person';
  armed=false;$('del').textContent='Delete person';$('dc').hidden=true;$('sheet').classList.add('on');render();
  const r=$('cv').querySelector('.card.sel');if(r){const v=vp.getBoundingClientRect(),c=r.getBoundingClientRect(),room=v.height*.4;
   if(c.bottom>v.bottom-room){ty-=c.bottom-(v.bottom-room)+20;apply()}}
@@ -210,6 +211,14 @@ function closeSheet(){$('sheet').classList.remove('on');sel=null;render()}
 $('x').onclick=closeSheet;
 function setPh(v){ph=v;$('pv').innerHTML=v?`<img src="${v}" alt="">`:esc((($('fn').value||'?').trim().charAt(0)||'?').toUpperCase())}
 $('prm').onclick=()=>setPh('');
+function toThumb(src){return new Promise((ok,bad)=>{const im=new Image();if(!/^data:/.test(src))im.crossOrigin='anonymous';
+ im.onload=()=>{try{const c=document.createElement('canvas');c.width=c.height=120;const x=c.getContext('2d'),s=Math.min(im.width,im.height);x.fillStyle='#fff';x.fillRect(0,0,120,120);
+  x.drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,120,120);ok(c.toDataURL('image/jpeg',.72))}catch(e){bad(e)}};
+ im.onerror=()=>bad(new Error('load'));im.src=src})}
+$('pg').onclick=async()=>{const u=safeUrl($('pl').value),m=$('pm');if(!u){m.textContent='Paste a link that starts with https://';return}
+ m.textContent='Fetching…';
+ try{const src=GAS?await call({action:'img',url:u,code}):u;setPh(await toThumb(src));$('pl').value='';m.textContent='Photo added. Tap Save changes.'}
+ catch(e){m.textContent=/not an image/i.test(e.message)?'That link is a web page, not a photo. Open the photo and copy the image address.':/too large/i.test(e.message)?'That image is too large.':/Not allowed/i.test(e.message)?'Unlock editing first.':'Could not load that image. The link may have expired or be private.'}};
 $('fi').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image(),url=URL.createObjectURL(f);
  im.onload=()=>{const c=document.createElement('canvas');c.width=c.height=120;const s=Math.min(im.width,im.height);c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,120,120);setPh(c.toDataURL('image/jpeg',.72));URL.revokeObjectURL(url)};
  im.src=url;e.target.value=''};
