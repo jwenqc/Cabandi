@@ -18,7 +18,7 @@ h1{font:600 20px Georgia,"Times New Roman",serif;margin:0;flex:1}
 #vp{flex:1;position:relative;overflow:hidden;touch-action:none;cursor:grab;background:radial-gradient(var(--line) 0.6px,transparent 0.7px) 0 0/22px 22px}
 #cv{position:absolute;left:0;top:0;transform-origin:0 0}
 #cv svg{position:absolute;left:0;top:0;pointer-events:none}
-.card{position:absolute;width:160px;height:96px;border-radius:12px;padding:6px 8px;display:flex;align-items:center;gap:7px;background:var(--o);border:2px solid transparent;overflow:hidden;user-select:none}
+.card{position:absolute;width:180px;height:96px;border-radius:12px;padding:6px 8px;display:flex;align-items:center;gap:7px;background:var(--o);border:2px solid transparent;overflow:hidden;user-select:none}
 .card.m{background:var(--m)}.card.f{background:var(--f)}
 .card.sel{border-color:var(--acc)}
 .card b{display:block;font:600 13px/1.2 Georgia,"Times New Roman",serif;overflow:hidden;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical}
@@ -155,7 +155,7 @@ button.lk{border:0}
 <div id="lm" hidden></div>
 <div id="lg" hidden><div><h2>Unlock editing</h2><p>Enter the edit code you were given.</p><input id="cd" type="password" autocomplete="off"><p id="le"></p><div class="btns"><button class="pri" id="lgo">Unlock</button><button id="lgx">Cancel</button></div></div></div>
 <script>
-const CW=160,CH=96,G=10,HG=14,VG=54,PAD=40,ROOTGAP=80;
+const CW=180,CH=96,G=10,HG=14,VG=54,PAD=40,ROOTGAP=80;
 const $=id=>document.getElementById(id);
 const API='https://script.google.com/macros/s/AKfycbwVmkbbnSGnIiLtR0H6CDoO1Egm6hKtBGz20n2Lf9dmT5zFsFozxJE7i9d3imTB_9eZ/exec'; // <- paste your Apps Script web app URL here (it ends in /exec)
 const GAS=!/^PASTE/.test(API);
