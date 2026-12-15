@@ -81,6 +81,16 @@ button.lk{border:0}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--mp:#2a3d4b;--fp:#472f39;--op:#34342e}}
 :root[data-theme="dark"]{--mp:#2a3d4b;--fp:#472f39;--op:#34342e}
 .card.sp.m{background:var(--mp)}.card.sp.f{background:var(--fp)}.card.sp.o{background:var(--op)}
+ .card.m{border-color:#7fa6c4}
+.card.f{border-color:#d28ea3}
+.card.o{border-color:#a9a38e}
+.card.sel{border-color:var(--acc)}
+@media(prefers-color-scheme:dark){
+ :root:not([data-theme="light"]) .card.m{border-color:#5b8fb0}
+ :root:not([data-theme="light"]) .card.f{border-color:#b86a84}
+ :root:not([data-theme="light"]) .card.o{border-color:#7d7a68}
+ :root:not([data-theme="light"]) .card.sel{border-color:var(--acc)}
+}
 </style></head>
 <body>
 <header><h1>The Cabandi Family Tree</h1><button class="ib" id="sbtn">Find</button><button class="ib" id="ed" hidden>Unlock</button><button class="ib" id="hb" aria-label="Help">?</button></header>
